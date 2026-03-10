@@ -19,6 +19,7 @@ import androidx.compose.material3.rememberDrawerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
+import com.cota.listadetareas.ui.MainContent
 import com.cota.listadetareas.ui.theme.components.BottomNavigationBar
 import com.cota.listadetareas.ui.theme.components.DrawerContent
 import kotlinx.coroutines.launch
@@ -27,7 +28,7 @@ import kotlinx.coroutines.launch
 @Composable
 fun TaskApp(){
     //controlar el drawer
-    val drawerState = rememberDrawerState(intialValue = DrawerValue.Closed)
+    val drawerState = rememberDrawerState(initialValue = DrawerValue.Closed)
     val scope = rememberCoroutineScope()
     ModalNavigationDrawer(
         drawerState =drawerState,

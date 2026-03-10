@@ -12,14 +12,22 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import com.cota.listadetareas.ui.theme.ListaDeTareasTheme
-import com.cota.listadetareas.ui.theme.screens.TaskListScreen
+import com.cota.listadetareas.ui.screens.TaskListScreen
+import com.cota.listadetareas.ui.theme.TaskApp
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            TaskListScreen()
+            TaskApp()
+        }
+    }
+    @Preview(showBackground = true)
+    @Composable
+    fun VistaPrevia() {
+        ListaDeTareasTheme {
+            TaskApp()
         }
     }
 }

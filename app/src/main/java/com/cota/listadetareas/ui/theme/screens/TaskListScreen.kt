@@ -1,4 +1,4 @@
-package com.cota.listadetareas.ui.theme.screens
+package com.cota.listadetareas.ui.screens
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn

@@ -1,6 +1,6 @@
-package com.cota.listadetareas.ui.theme
+package com.cota.listadetareas.ui
 
-import com.cota.listadetareas.ui.theme.screens.TaskListScreen
+import com.cota.listadetareas.ui.screens.TaskListScreen
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
