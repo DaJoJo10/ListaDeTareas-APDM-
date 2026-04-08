@@ -15,6 +15,7 @@ import com.cota.listadetareas.ui.theme.ListaDeTareasTheme
 import com.cota.listadetareas.ui.screens.TaskListScreen
 import com.cota.listadetareas.ui.theme.TaskApp
 
+
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
