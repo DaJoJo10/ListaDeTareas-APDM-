@@ -2,37 +2,42 @@ package com.cota.listadetareas.ui.theme.screens
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.cota.listadetareas.data.TaskViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun AddTaskScreen(viewModel: TaskViewModel, onBack: () -> Unit) {
-    var title by remember { mutableStateOf("") }
-    var description by remember { mutableStateOf("") }
+fun AddTaskScreen(
+    initialTitle: String = "",
+    initialDescription: String = "",
+    isEditMode: Boolean = false,
+    onSave: (String, String) -> Unit,
+    onBack: () -> Unit
+) {
+    var title by remember { mutableStateOf(initialTitle) }
+    var description by remember { mutableStateOf(initialDescription) }
 
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Nueva Tarea") },
+                title = { Text(if (isEditMode) "Editar Tarea" else "Nueva Tarea") },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.Default.ArrowBack, contentDescription = "Regresar")
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Regresar")
                     }
                 }
             )
         }
-    ) { innerPadding ->
+    ) { padding ->
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(innerPadding)
+                .padding(padding)
                 .padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp)
+            verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
             OutlinedTextField(
                 value = title,
@@ -44,18 +49,19 @@ fun AddTaskScreen(viewModel: TaskViewModel, onBack: () -> Unit) {
                 value = description,
                 onValueChange = { description = it },
                 label = { Text("Descripción (opcional)") },
-                modifier = Modifier.fillMaxWidth()
+                modifier = Modifier.fillMaxWidth(),
+                minLines = 3
             )
             Button(
                 onClick = {
                     if (title.isNotBlank()) {
-                        viewModel.addTask(title, description)
-                        onBack()
+                        onSave(title, description)
                     }
                 },
-                modifier = Modifier.fillMaxWidth()
+                modifier = Modifier.fillMaxWidth(),
+                enabled = title.isNotBlank()
             ) {
-                Text("Guardar tarea")
+                Text(if (isEditMode) "Actualizar Tarea" else "Guardar Tarea")
             }
         }
     }

@@ -1,77 +1,113 @@
 package com.cota.listadetareas.ui.theme.screens
 
+
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.filled.Edit
+import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
-import com.cota.listadetareas.data.TaskViewModel
 import com.cota.listadetareas.domain.Task
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun TaskListScreen(viewModel: TaskViewModel, onAddTask: () -> Unit) {
-    val tasks by viewModel.tasks.collectAsState()
-
-    Scaffold(
-        topBar = {
-            TopAppBar(title = { Text("Lista de Tareas") })
-        },
-        floatingActionButton = {
-            FloatingActionButton(onClick = onAddTask) {
-                Icon(Icons.Default.Add, contentDescription = "Agregar tarea")
-            }
+fun TaskListScreenContent(
+    tasks: List<Task>,
+    onToggleDone: (Task) -> Unit,
+    onEditTask: (Task) -> Unit
+) {
+    if (tasks.isEmpty()) {
+        Box(
+            modifier = Modifier.fillMaxSize(),
+            contentAlignment = Alignment.Center
+        ) {
+            Text(
+                "No hay tareas en esta sección",
+                style = MaterialTheme.typography.bodyLarge,
+                color = Color.Gray
+            )
         }
-    ) { innerPadding ->
-        if (tasks.isEmpty()) {
-            Box(
-                modifier = Modifier.fillMaxSize().padding(innerPadding),
-                contentAlignment = Alignment.Center
-            ) {
-                Text("No hay tareas. Presiona + para agregar.")
-            }
-        } else {
-            LazyColumn(
-                modifier = Modifier.fillMaxSize().padding(innerPadding),
-                contentPadding = PaddingValues(16.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                items(tasks) { task ->
-                    TaskItem(
-                        task = task,
-                        onToggle = { viewModel.toggleTaskCompletion(task) },
-                        onDelete = { viewModel.deleteTask(task) }
-                    )
-                }
+    } else {
+        LazyColumn(
+            modifier = Modifier.fillMaxSize().padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            items(tasks) { task ->
+                TaskItem(
+                    task = task,
+                    onToggleDone = { onToggleDone(task) },
+                    onEdit = { onEditTask(task) }
+                )
             }
         }
     }
 }
 
 @Composable
-fun TaskItem(task: Task, onToggle: () -> Unit, onDelete: () -> Unit) {
-    Card(modifier = Modifier.fillMaxWidth()) {
+fun TaskItem(
+    task: Task,
+    onToggleDone: () -> Unit,
+    onEdit: () -> Unit
+) {
+    Card(
+        modifier = Modifier.fillMaxWidth(),
+        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+    ) {
         Row(
-            modifier = Modifier.padding(16.dp),
-            verticalAlignment = Alignment.CenterVertically
+            modifier = Modifier.padding(16.dp).fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween
         ) {
-            Checkbox(checked = task.isDone, onCheckedChange = { onToggle() })
-            Column(modifier = Modifier.weight(1f).padding(start = 8.dp)) {
-                Text(text = task.title, style = MaterialTheme.typography.titleMedium)
-                if (task.description.isNotEmpty()) {
-                    Text(text = task.description, style = MaterialTheme.typography.bodySmall)
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier.weight(1f)
+            ) {
+                if (task.isDone) {
+                    Icon(
+                        imageVector = Icons.Default.CheckCircle,
+                        contentDescription = "Completada",
+                        tint = Color(0xFF4CAF50)
+                    )
+                } else {
+                    Icon(
+                        imageVector = Icons.Default.Warning,
+                        contentDescription = "Pendiente",
+                        tint = Color(0xFFFF9800)
+                    )
+                }
+                Spacer(modifier = Modifier.width(12.dp))
+                Column {
+                    Text(text = task.title, style = MaterialTheme.typography.titleMedium)
+                    if (task.description.isNotBlank()) {
+                        Text(
+                            text = task.description,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = Color.Gray
+                        )
+                    }
                 }
             }
-            IconButton(onClick = onDelete) {
-                Icon(Icons.Default.Delete, contentDescription = "Eliminar")
+            Row {
+                IconButton(onClick = onToggleDone) {
+                    Icon(
+                        imageVector = Icons.Default.CheckCircle,
+                        contentDescription = "Cambiar estado",
+                        tint = if (task.isDone) Color(0xFF4CAF50) else Color.LightGray
+                    )
+                }
+                IconButton(onClick = onEdit, enabled = !task.isDone) {
+                    Icon(
+                        imageVector = Icons.Default.Edit,
+                        contentDescription = "Editar",
+                        tint = if (task.isDone) Color.LightGray else MaterialTheme.colorScheme.primary
+                    )
+                }
             }
         }
     }
